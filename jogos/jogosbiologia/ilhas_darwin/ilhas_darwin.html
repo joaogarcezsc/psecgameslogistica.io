@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSEC Games - Ilhas de Darwin</title>
+    <!-- Estilo Geral -->
+    <link rel="stylesheet" href="../../../styles/style.css">
+    <!-- Estilo Específico do Jogo -->
+    <link rel="stylesheet" href="ilhas_darwin.css">
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700&family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Partículas (Opcional, mas mantém padrão) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <!-- Cabeçalho Padrão -->
+    <header class="header">
+        <div class="logo-container">
+            <a href="../../../index.html" class="logo-link">
+                <div class="logo">PSEC Games</div>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="game-container biology-theme">
+            <!-- Cabeçalho do Jogo -->
+            <div class="game-header biology-header">
+                <a href="../biologia.html" class="back-button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                    </svg>
+                    Voltar para Biologia
+                </a>
+                <h2>Ilhas de Darwin</h2>
+            </div>
+
+            <!-- Tela de Início -->
+            <div id="start-screen" class="game-screen active">
+                <div class="game-intro">
+                    <div class="game-logo biology-color">
+                        <!-- Ícone de Pássaro/Evolução -->
+                        <svg class="icon-large" viewBox="0 0 24 24">
+                            <path d="M23,11C22.1,11 21.2,10.6 20.6,10L16.5,14.1L15.9,13.5L19.6,9.8C19.3,9.3 19,8.7 19,8C19,7.8 19,7.5 19.1,7.3C17.1,7.9 15.8,9.3 15.4,11H14C14.4,8.8 16.1,7 18.5,6.4C18.2,5.6 17.4,5 16.5,5C15.1,5 14,6.1 14,7.5V8H13V7.5C13,5.6 14.6,4 16.5,4C17.7,4 18.8,4.7 19.4,5.8C20.2,5.6 21.1,5.5 22,5.5C22.3,5.5 22.7,5.5 23,5.6V11M12,13C11.4,13 11,12.6 11,12C11,11.4 11.4,11 12,11C12.6,11 13,11.4 13,12C13,12.6 12.6,13 12,13M13.5,17H10.5L9.8,15H14.2L13.5,17M12,22L10.2,19H13.8L12,22M6,19C3.8,19 2,17.2 2,15C2,12.8 3.8,11 6,11C8.2,11 10,12.8 10,15C10,17.2 8.2,19 6,19M6,13C4.9,13 4,13.9 4,15C4,16.1 4.9,17 6,17C7.1,17 8,16.1 8,15C8,13.9 7.1,13 6,13Z" />
+                        </svg>
+                    </div>
+                    <h1>Ilhas de Darwin</h1>
+                    <p>Descubra como a seleção natural moldou os tentilhões de Darwin nas Ilhas Galápagos!</p>
+                    
+                    <div class="game-instructions">
+                        <h3>Como Jogar:</h3>
+                        <p>Em cada rodada, você verá uma ilha com seu ambiente específico e alimento predominante. Sua missão é escolher, entre os tentilhões disponíveis, aquele que tem o bico mais adaptado para sobreviver nesse ambiente.</p>
+                        <ul>
+                            <li>Observe cuidadosamente o tipo de alimento disponível na ilha</li>
+                            <li>Analise o formato do bico de cada tentilhão</li>
+                            <li>Selecione o tentilhão que você acredita ter a melhor adaptação</li>
+                            <li>Ganhe pontos por escolhas corretas e avance para ilhas mais desafiadoras</li>
+                        </ul>
+                        <p>A dificuldade aumenta a cada rodada, com ambientes mais complexos e escolhas menos óbvias!</p>
+                    </div>
+
+                    <div class="game-buttons">
+                        <button id="start-game-btn" class="start-game-btn">Iniciar Jogo</button>
+                        <button id="theory-btn" class="theory-btn">Teoria da Evolução</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tela de Teoria -->
+            <div id="theory-screen" class="game-screen">
+                <div class="theory-container">
+                    <h2>A Viagem de Darwin e os Tentilhões de Galápagos</h2>
+                    
+                    <div class="theory-content">
+                        <div class="theory-image">
+                            <img src="images/ilhas_darwin/darwin_portrait.jpg" alt="Charles Darwin">
+                        </div>
+                        
+                        <div class="theory-text">
+                            <h3>A Viagem do HMS Beagle</h3>
+                            <p>Em 1831, aos 22 anos, Charles Darwin embarcou como naturalista no HMS Beagle para uma viagem de exploração científica ao redor do mundo. Esta expedição, que durou quase cinco anos, levou Darwin a observar e coletar espécimes de plantas e animais em diversos ecossistemas.</p>
+                            
+                            <h3>As Ilhas Galápagos</h3>
+                            <p>Em 1835, o Beagle chegou ao arquipélago de Galápagos, localizado no Oceano Pacífico a cerca de 1.000 km da costa do Equador. Darwin ficou fascinado pela diversidade de espécies que encontrou nas ilhas, especialmente porque cada ilha parecia ter suas próprias variantes de plantas e animais.</p>
+                            
+                            <h3>Os Tentilhões de Darwin</h3>
+                            <p>Entre as espécies que mais chamaram a atenção de Darwin estavam os tentilhões - pequenos pássaros que, apesar de semelhantes, apresentavam variações significativas no formato de seus bicos. Ele notou que essas diferenças estavam diretamente relacionadas ao tipo de alimento disponível em cada ilha:</p>
+                            <ul>
+                                <li><strong>Bicos fortes e grossos:</strong> Adaptados para quebrar sementes duras</li>
+                                <li><strong>Bicos médios e curvos:</strong> Adaptados para extrair polpa de frutas</li>
+                                <li><strong>Bicos finos e longos:</strong> Adaptados para capturar insetos pequenos</li>
+                                <li><strong>Bicos pontiagudos:</strong> Adaptados para extrair néctar de flores e insetos de cactos</li>
+                            </ul>
+                            
+                            <h3>A Teoria da Evolução</h3>
+                            <p>Anos depois, essas observações foram fundamentais para o desenvolvimento da Teoria da Evolução por Seleção Natural, publicada em 1859 em sua obra "A Origem das Espécies". Darwin percebeu que:</p>
+                            <ol>
+                                <li>Os indivíduos de uma espécie apresentam variações naturais em suas características</li>
+                                <li>Algumas dessas variações proporcionam vantagens para sobrevivência em ambientes específicos</li>
+                                <li>Indivíduos com características vantajosas têm mais chances de sobreviver e se reproduzir</li>
+                                <li>Essas características vantajosas são transmitidas aos descendentes</li>
+                                <li>Ao longo de muitas gerações, isso leva à adaptação das espécies ao seu ambiente</li>
+                            </ol>
+                            
+                            <h3>Legado Científico</h3>
+                            <p>Hoje, os "Tentilhões de Darwin" são considerados um dos exemplos mais claros do processo evolutivo e da adaptação das espécies ao seu ambiente. Eles ilustram como a seleção natural pode levar à diversificação de uma espécie ancestral em várias espécies adaptadas a diferentes nichos ecológicos - um processo conhecido como radiação adaptativa.</p>
+                        </div>
+                    </div>
+                    
+                    <button id="back-to-game-btn" class="menu-btn">Voltar ao Jogo</button>
+                </div>
+            </div>
+
+            <!-- Tela do Jogo -->
+            <div id="game-screen" class="game-screen">
+                <div class="game-ui-top">
+                    <div class="game-stat">
+                        <svg viewBox="0 0 24 24"><path d="M16,12A2,2 0 0,1 18,10A2,2 0 0,1 20,12A2,2 0 0,1 18,14A2,2 0 0,1 16,12M10,12A2,2 0 0,1 12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12M4,12A2,2 0 0,1 6,10A2,2 0 0,1 8,12A2,2 0 0,1 6,14A2,2 0 0,1 4,12Z" /></svg>
+                        Ilha: <span id="island-display">1</span>/<span id="total-islands-display">5</span>
+                    </div>
+                    <div class="game-stat">
+                        <svg viewBox="0 0 24 24"><path d="M16.23,18L12,15.45L7.77,18L8.89,13.19L5.16,9.96L10.08,9.54L12,5L13.92,9.54L18.84,9.96L15.11,13.19L16.23,18M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" /></svg>
+                        Pontos: <span id="score-display">0</span>
+                    </div>
+                    <div class="game-stat">
+                        <svg viewBox="0 0 24 24"><path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" /></svg>
+                        Tempo: <span id="timer-display">30</span>s
+                    </div>
+                    <button id="restart-btn" class="restart-btn" title="Reiniciar Jogo">
+                        <svg viewBox="0 0 24 24"><path d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z" /></svg>
+                    </button>
+                </div>
+
+                <div class="game-board">
+                    <!-- Ilha Atual -->
+                    <div class="current-island-container">
+                        <div id="current-island" class="current-island">
+                            <!-- A imagem da ilha será inserida via JavaScript -->
+                        </div>
+                        <div class="island-info">
+                            <h3 id="island-name">Nome da Ilha</h3>
+                            <p id="island-description">Descrição da ilha e seu ambiente...</p>
+                        </div>
+                    </div>
+
+                    <!-- Tentilhões Disponíveis -->
+                    <div class="finches-selection">
+                        <h3>Escolha o tentilhão mais adaptado a esta ilha:</h3>
+                        <div class="finches-container">
+                            <!-- Os tentilhões serão inseridos via JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-info-panel">
+                    <h3>Teoria da Evolução</h3>
+                    <p id="evolution-info">Observe o ambiente da ilha e o tipo de alimento disponível. Qual tentilhão tem o bico mais adaptado para sobreviver neste habitat?</p>
+                </div>
+            </div>
+
+            <!-- Tela de Fim de Jogo -->
+            <div id="game-over-screen" class="game-screen">
+                <div class="game-over-container">
+                    <h2>Jogo Concluído!</h2>
+                    <p id="game-result-message">Você completou o jogo Ilhas de Darwin!</p>
+
+                    <div class="final-stats">
+                        <div class="stat-item">Pontuação Final: <span id="final-score">0</span></div>
+                        <div class="stat-item">Acertos: <span id="correct-answers">0</span>/<span id="total-questions">5</span></div>
+                        <div class="stat-item">Tempo Total: <span id="total-time">0</span>s</div>
+                    </div>
+
+                    <div class="evolution-lesson">
+                        <h3>O que você aprendeu:</h3>
+                        <p>Charles Darwin observou que os tentilhões das Ilhas Galápagos desenvolveram diferentes formatos de bico, adaptados aos alimentos disponíveis em cada ilha. Esta observação foi fundamental para o desenvolvimento da Teoria da Evolução por Seleção Natural.</p>
+                        <p>A seleção natural favorece características que aumentam as chances de sobrevivência e reprodução em um ambiente específico. Ao longo de muitas gerações, isso leva à adaptação das espécies ao seu habitat.</p>
+                        <p id="specific-lesson">Lição específica baseada no desempenho...</p>
+                    </div>
+
+                    <div class="game-over-buttons">
+                        <button id="play-again-btn" class="menu-btn">Jogar Novamente</button>
+                        <a href="../biologia.html" class="menu-btn">Voltar para Biologia</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Visual -->
+            <div id="feedback-overlay" class="feedback-overlay">
+                <div id="success-feedback" class="feedback success">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,16.5L6.5,12L7.91,10.59L11,13.67L16.59,8.09L18,9.5L11,16.5Z" />
+                    </svg>
+                    <p>Adaptação correta!</p>
+                    <div class="feedback-explanation" id="success-explanation">
+                        Este tentilhão está perfeitamente adaptado para este ambiente.
+                    </div>
+                </div>
+                <div id="error-feedback" class="feedback error">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12,2C17.53,2 22,6.47 22,12C22,17.53 17.53,22 12,22C6.47,22 2,17.53 2,12C2,6.47 6.47,2 12,2M15.59,7L12,10.59L8.41,7L7,8.41L10.59,12L7,15.59L8.41,17L12,13.41L15.59,17L17,15.59L13.41,12L17,8.41L15.59,7Z" />
+                    </svg>
+                    <p>Adaptação incorreta!</p>
+                    <div class="feedback-explanation" id="error-explanation">
+                        Este tentilhão teria dificuldade para se alimentar neste ambiente.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé Padrão -->
+    <footer class="footer">
+        <div class="footer-section">
+            <div class="logo-senai">SENAI</div>
+        </div>
+           <div class="footer-section credits">
+            <p>Desenvolvido por EMIDES2AM</p>
+            <p>Professor: Valdenilson Brito</p>
+            <p>Desenvolvedor: João Manoel</p>
+        </div>
+        <div class="footer-section">
+            <div class="logo-mundo-senai">Mundo SENAI</div>
+        </div>
+    </footer>
+
+    <!-- Script do Jogo -->
+    <script src="ilhas_darwin.js"></script>
+    <script src="../../../script/script.js"></script>
+    <script>
+        // Inicializa partículas (se o script particles.min.js estiver carregado)
+        if (typeof particlesJS !== 'undefined') {
+            particlesJS("particles-js", {
+                particles: {
+                    number: { value: 50, density: { enable: true, value_area: 800 } },
+                    color: { value: ["#4CD964", "#5AC8FA", "#8E44AD", "#FF2D55"] }, // Cores PSEC
+                    shape: { type: "circle" },
+                    opacity: { value: 0.4, random: true, anim: { enable: false } },
+                    size: { value: 3, random: true, anim: { enable: false } },
+                    line_linked: { enable: true, distance: 150, color: "#8E44AD", opacity: 0.2, width: 1 }, // Cor Biologia
+                    move: { enable: true, speed: 1, direction: "none", random: true, straight: false, out_mode: "out", bounce: false }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: { onhover: { enable: false }, onclick: { enable: false }, resize: true },
+                },
+                retina_detect: true
+            });
+        }
+    </script>
+</body>
+</html>

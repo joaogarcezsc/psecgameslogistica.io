@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSEC Games - Quimix</title>
+    <link rel="shortcut icon" href="img/psecgameslogo.svg" type="image/x-icon">
+    <link rel="stylesheet" href="../../../styles/style.css">
+    <link rel="stylesheet" href="quimix.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700&family=Orbitron:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <header class="header">
+        <div class="logo-container">
+            <a href="../../../index.html" class="logo-link">
+                <div class="logo">PSEC Games</div>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="game-container">
+            <div class="game-header chemistry-header">
+                <a href="../quimica.html" class="back-button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                    </svg>
+                    Voltar para Química
+                </a>
+                <h2>Quimix: Laboratório Explosivo</h2>
+            </div>
+
+            <!-- Tela de início do jogo -->
+            <div id="start-screen" class="game-screen active">
+                <div class="game-intro">
+                    <div class="game-logo">
+                        <svg class="icon-large" viewBox="0 0 24 24">
+                            <path d="M19,2H5A2,2 0 0,0 3,4V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V4A2,2 0 0,0 19,2M18,16H15L14.2,18H12.8L15.1,11H17L19.3,18H17.8L17,16M16,12.8L15.4,14.5H16.6L16,12.8M11,18H6V17H11V18M11,16H6V15H11V16M11,14H6V13H11V14M11,12H6V11H11V12M11,10H6V9H11V10M11,8H6V7H11V8M11,6H6V5H11V6Z" />
+                        </svg>
+                    </div>
+                    <h1>Quimix</h1>
+                    <p>Combine os elementos químicos corretamente para formar as substâncias!</p>
+
+                    <div class="difficulty-selection">
+                        <h3>Escolha a dificuldade:</h3>
+                        <div class="difficulty-options">
+                            <button id="start-easy-btn" class="difficulty-btn" data-difficulty="easy">Fácil</button>
+                            <button id="start-medium-btn" class="difficulty-btn" data-difficulty="medium">Médio</button>
+                            <button id="start-hard-btn" class="difficulty-btn" data-difficulty="hard">Avançado</button>
+                        </div>
+                    </div>
+
+                    <div class="game-instructions">
+                        <h3>Como jogar:</h3>
+                        <ul>
+                            <li>Selecione os elementos químicos necessários para formar a substância-alvo</li>
+                            <li>Clique em "Verificar" para testar sua combinação</li>
+                            <li>Complete todas as fases no menor tempo possível</li>
+                            <li>Quanto mais rápido você resolver, melhor será sua pontuação!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tela principal do jogo -->
+            <div id="game-screen" class="game-screen">
+                <div class="game-ui-top">
+                    <div class="game-timer">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
+                        </svg>
+                        <span id="timer-display">0s</span>
+                    </div>
+                    <div class="game-progress">
+                        <div class="progress-label">Progresso:</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-text"><span id="levels-solved">0</span>/<span id="total-levels">5</span></div>
+                    </div>
+                    <div class="game-difficulty">
+                        <span id="difficulty-display">Médio</span>
+                    </div>
+                </div>
+
+                <div class="quimix-interface">
+                    <div class="target-panel">
+                        <h3>Monte:</h3>
+                        <div id="target-molecule" class="target-display">H₂O</div>
+                        <div id="target-name" class="target-name">Água</div>
+                    </div>
+
+                    <div class="combination-area">
+                        <h4>Sua Combinação:</h4>
+                        <div id="current-combination" class="combination-display"></div>
+                        <div id="feedback-message" class="feedback"></div>
+                    </div>
+
+                    <div class="element-selection">
+                        <h4>Elementos Disponíveis:</h4>
+                        <div id="element-buttons" class="elements-grid"></div>
+                    </div>
+
+                    <div class="game-controls">
+                        <button id="check-btn" class="action-btn primary-btn">Verificar</button>
+                        <button id="clear-btn" class="action-btn">Limpar</button>
+                        <button id="quit-game-btn" class="action-btn">Desistir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tela de fim de jogo -->
+            <div id="end-screen" class="game-screen">
+                <div class="game-over-container">
+                    <h2>Parabéns!</h2>
+                    <p>Você completou todos os desafios!</p>
+
+                    <div class="game-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Tempo Total:</div>
+                            <div id="final-game-time" class="stat-value">0s</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Dificuldade:</div>
+                            <div id="final-difficulty" class="stat-value">Médio</div>
+                        </div>
+                    </div>
+
+                    <div class="high-scores">
+                        <h3>Melhores Tempos</h3>
+                        <table id="high-scores-table">
+                            <thead>
+                                <tr>
+                                    <th>Posição</th>
+                                    <th>Nome</th>
+                                    <th>Tempo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="high-scores-body">
+                                <!-- Será preenchido via JavaScript -->
+                            </tbody>
+                        </table>
+
+                        <div id="new-record" class="new-record hidden">
+                            <div class="achievement">
+                                <div class="achievement-icon">🏆</div>
+                                <div class="achievement-title">Novo Recorde!</div>
+                            </div>
+                            <div class="name-input">
+                                <label for="player-name">Digite seu nome:</label>
+                                <input type="text" id="player-name" maxlength="15" placeholder="Seu nome">
+                            </div>
+                            <button id="save-score-btn" class="action-btn primary-btn">Salvar Pontuação</button>
+                        </div>
+                    </div>
+
+                    <div class="game-over-buttons">
+                        <button id="play-again-quimix-btn" class="menu-btn">Jogar Novamente</button>
+                        <a href="../quimica.html" class="menu-btn">Voltar ao Menu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-section">
+            <div class="logo-senai">SENAI</div>
+        </div>
+        <div class="footer-section credits">
+            <p>Desenvolvido por EMIDES2AM</p>
+            <p>Professor: Valdenilson Brito</p>
+            <p>Desenvolvedor: João Manoel</p>
+        </div>
+        <div class="footer-section">
+            <div class="logo-mundo-senai">Mundo SENAI</div>
+        </div>
+    </footer>
+
+    <script src="../../../script/script.js"></script>
+    <script src="quimix.js"></script>
+</body>
+
+</html>

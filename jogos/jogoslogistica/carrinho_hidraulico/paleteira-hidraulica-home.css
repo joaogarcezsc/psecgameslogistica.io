@@ -1,0 +1,456 @@
+/* Estilos específicos para o jogo Pseckart */
+
+/* Variáveis de cores */
+:root {
+  --physics-primary: #ff9500;
+  --physics-secondary: #ff5e3a;
+  --physics-accent: #cc4700;
+  --physics-dark: #1a1a2e;
+  --physics-light: #f0f0f0;
+  --mu-color: #3498db;
+  --muv-color: #e74c3c;
+}
+
+a{
+  text-decoration: none;
+}
+
+/* Estilos gerais do jogo */
+.game-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.game-screen {
+  display: none;
+  padding: 20px;
+}
+
+.game-screen.active {
+  display: block;
+}
+
+.game-intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Cabeçalho do Jogo (Comum a várias telas) */
+.game-header {
+  display: flex;
+  justify-content: space-between; /* Alinha itens nas extremidades */
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(255, 149, 0, 0.2);
+}
+
+.game-header h2 {
+  margin: 0;
+  color: var(--physics-primary);
+  font-family: "Orbitron", sans-serif;
+  flex-grow: 1; /* Permite que o título ocupe espaço */
+  text-align: center; /* Centraliza o título se houver espaço */
+  margin-left: 10px; /* Espaço após botão voltar */
+  margin-right: 10px; /* Espaço antes dos controles */
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--physics-dark);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.back-button svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.back-button:hover {
+  color: var(--physics-primary);
+}
+
+/* Controles no Cabeçalho */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espaço entre os botões */
+}
+
+/* Ajuste nos botões de modo para o cabeçalho */
+.header-controls .mode-btn {
+  width: 50px; /* Menor */
+  height: 50px; /* Menor */
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.header-controls .mode-btn:hover {
+  transform: scale(1.05);
+}
+
+.header-controls .mode-btn.active {
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+  transform: scale(1.05);
+}
+
+/* Ajuste no botão de pausa para o cabeçalho */
+.header-pause-btn {
+  padding: 8px 15px; /* Menor */
+  font-size: 14px;
+}
+
+/* Logo do jogo na tela inicial */
+.game-logo {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  background-color: var(--physics-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.physics-icon {
+  width: 60px;
+  height: 60px;
+  fill: white;
+}
+
+/* Melhor tempo na tela inicial */
+.best-time {
+  background-color: rgba(255, 149, 0, 0.1);
+  border-radius: 10px;
+  padding: 15px;
+  margin: 20px auto;
+  max-width: 300px;
+  border: 1px solid rgba(255, 149, 0, 0.3);
+}
+
+#best-time-display {
+  font-family: "Orbitron", sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--physics-primary);
+  margin-top: 5px;
+}
+
+/* Botões gerais (Start, Menu, etc.) */
+.start-game-btn,
+.control-btn,
+.menu-btn {
+  background-color: var(--physics-primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: "Exo 2", sans-serif;
+  font-weight: bold;
+  transition: all 0.3s;
+  margin: 5px;
+}
+
+.start-game-btn:hover,
+.control-btn:hover,
+.menu-btn:hover {
+  background-color: var(--physics-secondary);
+  transform: scale(1.05);
+}
+
+.primary-btn {
+  background-color: var(--physics-secondary);
+  font-size: 16px;
+}
+
+.start-game-btn {
+  font-size: 18px;
+  padding: 12px 30px;
+  margin: 20px 0;
+}
+
+/* Remover estilos dos controles antigos */
+/* .mode-controls { ... } */
+/* .movement-controls { ... } */
+/* .direction-btn { ... } */
+/* .game-controls { ... } */
+
+/* Interface do jogo (Stats) */
+.game-ui {
+  display: flex;
+  justify-content: center; /* Centraliza os stats */
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 10px;
+  background-color: rgba(255, 149, 0, 0.1);
+  border-radius: 10px;
+}
+
+.game-stats {
+  display: flex;
+  gap: 30px; /* Aumenta o espaço entre stats */
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #555;
+}
+
+#time-display,
+#speed-display {
+  font-family: "Orbitron", sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Remover display de modo dos stats */
+/* #mode-display { ... } */
+
+/* Área do jogo */
+#game-canvas-container {
+  width: 100%;
+  height: 600px;
+  background-color: var(--physics-dark);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Tela de instruções */
+.instructions-container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 800px;
+  margin: 0 auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.instruction-section {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.instruction-section h3 {
+  color: var(--physics-primary);
+  border-bottom: 1px solid rgba(255, 149, 0, 0.3);
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+.instruction-section ul {
+  padding-left: 20px;
+}
+
+.instruction-section li {
+  margin-bottom: 8px;
+}
+
+.key {
+  display: inline-block;
+  padding: 2px 8px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: monospace;
+  margin: 0 2px;
+}
+
+/* Tela de ranking */
+.ranking-container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.ranking-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.ranking-table th,
+.ranking-table td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+.ranking-table th {
+  background-color: rgba(255, 149, 0, 0.1);
+  color: var(--physics-primary);
+}
+
+/* Tela de pausa */
+.pause-container {
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 400px;
+  margin: 0 auto;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Tela de fim de jogo */
+.game-over-container {
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.result-stats {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 20px 0;
+}
+
+.new-record {
+  margin: 20px 0;
+  padding: 15px;
+  background-color: rgba(255, 215, 0, 0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 215, 0, 0.5);
+}
+
+.achievement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.achievement-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.achievement-title {
+  font-family: "Orbitron", sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--physics-primary);
+}
+
+.name-input {
+  margin: 15px 0;
+}
+
+.name-input label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.name-input input {
+  padding: 8px;
+  width: 100%;
+  max-width: 300px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: "Exo 2", sans-serif;
+}
+
+.game-over-buttons {
+  margin-top: 20px;
+}
+
+/* Informações sobre física */
+.physics-info {
+  background-color: rgba(255, 149, 0, 0.1);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 20px;
+  border-left: 4px solid var(--physics-primary);
+  text-align: left;
+}
+
+.physics-info h3 {
+  color: var(--physics-primary);
+  margin-top: 0;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .game-header {
+    flex-wrap: wrap; /* Permite quebrar linha se não couber */
+    justify-content: center; /* Centraliza em telas menores */
+    gap: 10px;
+  }
+
+  .game-header h2 {
+    order: -1; /* Coloca o título primeiro na quebra */
+    width: 100%; /* Ocupa toda a largura na quebra */
+    text-align: center;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .header-controls {
+    order: 1; /* Coloca controles depois na quebra */
+    width: 100%;
+    justify-content: center;
+  }
+
+  .game-stats {
+    flex-direction: row; /* Mantém em linha */
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  #game-canvas-container {
+    height: 400px; /* Ajusta altura para mobile */
+  }
+
+  .result-stats {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-controls .mode-btn {
+    width: 45px;
+    height: 45px;
+    font-size: 12px;
+  }
+  .header-pause-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  #game-canvas-container {
+    height: 350px; /* Ajusta altura para mobile menor */
+  }
+}

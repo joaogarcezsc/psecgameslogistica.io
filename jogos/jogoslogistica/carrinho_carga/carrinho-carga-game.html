@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiSim - Simulação</title>
+    <link rel="stylesheet" href="carrinho-carga-game.css">
+    <link rel="stylesheet" href="../../../styles/style.css">
+    <link rel="stylesheet" href="carrinho-carga-home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700&family=Orbitron:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <a href="../../../index.html" class="logo-link">
+                <div class="logo">PSEC Games</div>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="game-container">
+            <!-- Tela de início do jogo -->
+            <div id="start-screen" class="game-screen active">
+                <div class="game-header physics-header">
+                    <a href="../logistica.html" class="back-button">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                        </svg>
+                        Voltar para Logística
+                    </a>
+                    <h2>Paleteira Hidráulica</h2>
+                </div>
+                <div class="simulation-container">
+                    <div class="simulation-header">
+                        <h1 id="game-title">Carregando Simulação...</h1>
+                        <p id="game-description">Preparando o ambiente de simulação...</p>
+                    </div>
+
+                    <div class="theory-section" id="theory-section">
+                        <h3>📚 Informações Teóricas</h3>
+                        <div id="theory-content">
+                            <p>Carregando conteúdo teórico...</p>
+                        </div>
+                    </div>
+
+                    <div class="status-display" id="status-display">
+                        <h4>Status da Simulação</h4>
+                        <p id="status-text">Inicializando...</p>
+                    </div>
+
+                    <div class="game-container">
+                        <div id="theory-content" style="display: none; background: white; padding: 20px; border-radius: 10px; margin: 20px 0; max-height: 600px; overflow-y: auto;">
+                            <!-- Conteúdo teórico será carregado aqui -->
+                        </div>
+
+                        <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+                        <div id="game-controls" class="controls">
+                            <p><strong>Controles:</strong></p>
+                            <div class="control-keys">
+                                <span class="key">↑ ↓ ← →</span>
+                                <span class="key">ESPAÇO</span>
+                                <span class="key">ESC</span>
+                            </div>
+                            <p>Use as setas para mover, ESPAÇO para confirmar ação, ESC para voltar ao menu</p>
+                        </div>
+                    </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-section">
+            <div class="logo-senai">SENAI</div>
+        </div>
+        <div class="footer-section credits">
+            <p>Desenvolvido por EMIDES2AM</p>
+            <p>Professor: Valdenilson Brito</p>
+            <p>Desenvolvedor: João Manoel</p>
+        </div>
+        <div class="footer-section">
+            <div class="logo-mundo-senai">Mundo SENAI</div>
+        </div>
+    </footer>
+
+    <!-- Scripts dos jogos serão carregados dinamicamente -->
+    <script src="carrinho-carga-game.js"></script>
+    <script src="../../../script/script.js"></script>
+
+    <script>
+        // Função para voltar ao menu principal
+        function goBack() {
+            window.location.href = '../../../index.html';
+        }
+
+        // Função para obter parâmetros da URL
+        function getUrlParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return {
+                equipment: urlParams.get('equipment'),
+                game: urlParams.get('game')
+            };
+        }
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,788 @@
+/* Estilos para o jogo Ilhas de Darwin - PSEC Games */
+
+/* Variáveis específicas do jogo */
+:root {
+    /* Cores da Biologia (roxo) */
+    --biology-primary: #8E44AD;
+    --biology-secondary: #9B59B6;
+    --biology-light: rgba(142, 68, 173, 0.1);
+    --biology-border: rgba(142, 68, 173, 0.3);
+    
+    /* Cores para feedback */
+    --success-color: #4CD964;
+    --error-color: #FF3B30;
+    
+    /* Cores para ilhas */
+    --island-seeds: #F39C12;
+    --island-fruits: #2ECC71;
+    --island-insects: #3498DB;
+}
+
+a{
+    text-decoration: none;
+}
+
+/* Container do jogo - fundo branco padrão */
+.game-container {
+    background-color: #FFFFFF;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 1200px;
+    width: 95%;
+}
+
+/* Telas do jogo */
+.game-screen {
+    display: none;
+    padding: 20px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.game-screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Cabeçalho do jogo */
+.game-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--biology-border);
+    position: relative;
+    width: 100%;
+}
+
+.game-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100px;
+    height: 3px;
+    background-color: var(--biology-primary);
+    border-radius: 3px;
+}
+
+.game-header h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    margin-left: 15px;
+    color: var(--biology-primary);
+    flex-grow: 1;
+}
+
+/* Botão voltar */
+.back-button {
+    display: flex;
+    align-items: center;
+    color: #333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.back-button svg {
+    width: 24px;
+    height: 24px;
+    margin-right: 5px;
+    fill: currentColor;
+}
+
+.back-button:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    transform: translateX(-5px);
+}
+
+/* Tela inicial */
+.game-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.game-logo {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+    background-color: var(--biology-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(142, 68, 173, 0.3);
+}
+
+.icon-large {
+    width: 50px;
+    height: 50px;
+    fill: white;
+}
+
+.game-intro h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--biology-primary);
+}
+
+.game-intro p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* Botões da tela inicial */
+.game-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.start-game-btn, .theory-btn {
+    padding: 12px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.start-game-btn {
+    background-color: var(--biology-primary);
+    color: white;
+    border: none;
+}
+
+.theory-btn {
+    background-color: white;
+    color: var(--biology-primary);
+    border: 2px solid var(--biology-primary);
+}
+
+.start-game-btn:hover {
+    background-color: var(--biology-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(142, 68, 173, 0.4);
+}
+
+.theory-btn:hover {
+    background-color: var(--biology-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.start-game-btn:active, .theory-btn:active {
+    transform: translateY(1px);
+}
+
+/* Tela de Teoria */
+.theory-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.theory-container h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--biology-primary);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+.theory-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.theory-image {
+    flex: 0 0 250px;
+    height: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+}
+
+.theory-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.theory-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.theory-text h3 {
+    color: var(--biology-primary);
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.theory-text p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #555;
+    text-align: justify;
+}
+
+.theory-text ul, .theory-text ol {
+    margin-bottom: 15px;
+    padding-left: 20px;
+}
+
+.theory-text li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+    color: #555;
+}
+
+.menu-btn {
+    background-color: var(--biology-primary);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 0 auto;
+}
+
+.menu-btn:hover {
+    background-color: var(--biology-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(142, 68, 173, 0.3);
+}
+
+/* Instruções do jogo */
+.game-instructions {
+    margin-top: 30px;
+    background-color: var(--biology-light);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: left;
+    border-left: 4px solid var(--biology-primary);
+}
+
+.game-instructions h3 {
+    color: var(--biology-primary);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.game-instructions ul {
+    padding-left: 20px;
+    list-style: disc;
+}
+
+.game-instructions li {
+    margin-bottom: 8px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.game-instructions p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* Interface do jogo */
+.game-ui-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    background-color: var(--biology-light);
+    border-radius: 10px;
+    border: 1px solid var(--biology-border);
+}
+
+.game-stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.game-stat svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--biology-primary);
+}
+
+.game-stat span {
+    font-weight: bold;
+    color: var(--biology-primary);
+}
+
+.restart-btn {
+    background-color: var(--biology-primary);
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.restart-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: white;
+}
+
+.restart-btn:hover {
+    background-color: var(--biology-secondary);
+    transform: scale(1.1);
+}
+
+/* Tabuleiro do jogo - Nova versão com uma ilha por vez */
+.game-board {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Ilha atual */
+.current-island-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.current-island {
+    width: 100%;
+    height: 250px;
+    max-width: 600px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    margin: 0 auto;
+    background-size: cover;
+    background-position: center;
+}
+
+.island-info {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: -30px;
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.island-info h3 {
+    color: var(--biology-primary);
+    margin: 0 0 10px 0;
+    font-size: 1.3rem;
+}
+
+.island-info p {
+    color: #555;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Seleção de tentilhões */
+.finches-selection {
+    margin-top: 20px;
+}
+
+.finches-selection h3 {
+    color: var(--biology-primary);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.finches-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.finch-card {
+    width: 220px;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.finch-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.finch-card.selected {
+    border-color: var(--biology-primary);
+    box-shadow: 0 0 0 3px var(--biology-light);
+}
+
+.finch-image {
+    height: 150px;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #eee;
+}
+
+.finch-info {
+    padding: 15px;
+}
+
+.finch-info h4 {
+    color: #333;
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+}
+
+.finch-info p {
+    color: #666;
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+/* Painel de informações */
+.game-info-panel {
+    background-color: var(--biology-light);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    border-left: 4px solid var(--biology-primary);
+}
+
+.game-info-panel h3 {
+    color: var(--biology-primary);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.game-info-panel p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Feedback Visual */
+.feedback-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.feedback {
+    background-color: white;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: none;
+    animation: popIn 0.3s ease-out;
+    max-width: 400px;
+    width: 90%;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.feedback svg {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+}
+
+.feedback p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0 0 15px 0;
+}
+
+.feedback.success svg {
+    fill: var(--success-color);
+}
+
+.feedback.error svg {
+    fill: var(--error-color);
+}
+
+.feedback.success p {
+    color: var(--success-color);
+}
+
+.feedback.error p {
+    color: var(--error-color);
+}
+
+.feedback-explanation {
+    background-color: #f8f8f8;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/* Botão de confirmação */
+.confirm-btn {
+    background-color: var(--biology-primary);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    display: block;
+    width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.confirm-btn:hover {
+    background-color: var(--biology-secondary);
+    transform: translateY(-2px);
+}
+
+.confirm-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Tela de Fim de Jogo */
+.game-over-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 600px;
+    margin: 20px auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.game-over-container h2 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--biology-primary);
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.game-over-container p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.final-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat-item {
+    background-color: var(--biology-light);
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--biology-border);
+    font-size: 1rem;
+    color: #666;
+}
+
+.stat-item span {
+    font-weight: bold;
+    color: var(--biology-primary);
+    margin-left: 5px;
+}
+
+.evolution-lesson {
+    background-color: var(--biology-light);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.evolution-lesson h3 {
+    color: var(--biology-primary);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.evolution-lesson p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.game-over-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .game-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .start-game-btn, .theory-btn {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .theory-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .theory-image {
+        margin-bottom: 15px;
+        height: 250px;
+    }
+    
+    .current-island {
+        height: 200px;
+    }
+    
+    .finch-card {
+        width: 45%;
+        min-width: 150px;
+    }
+    
+    .finch-image {
+        height: 120px;
+    }
+    
+    .game-over-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .menu-btn {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .game-header h2 {
+        font-size: 1.5rem;
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    
+    .theory-container {
+        padding: 15px;
+    }
+    
+    .theory-container h2 {
+        font-size: 1.5rem;
+    }
+    
+    .theory-image {
+        height: 200px;
+    }
+    
+    .current-island {
+        height: 180px;
+    }
+    
+    .island-info {
+        padding: 10px;
+    }
+    
+    .finch-card {
+        width: 100%;
+    }
+    
+    .game-ui-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .restart-btn {
+        align-self: flex-end;
+        margin-top: -40px;
+    }
+}

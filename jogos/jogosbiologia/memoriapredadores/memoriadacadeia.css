@@ -1,0 +1,674 @@
+/* Estilos para o jogo Memória dos Habitats - PSEC Games */
+
+/* Variáveis específicas do jogo */
+:root {
+  /* Cores da Biologia (roxo) */
+  --biology-primary: #8e44ad;
+  --biology-secondary: #6a1b9a;
+  --biology-light: rgba(142, 68, 173, 0.1);
+  --biology-border: rgba(142, 68, 173, 0.3);
+
+  /* Cores para cartas */
+  --card-back: var(--biology-primary);
+  --card-front: #ffffff;
+  --card-border: var(--biology-border);
+  --card-matched: rgba(142, 68, 173, 0.7);
+
+  /* Cores para conexões */
+  --connection-line: var(--biology-primary);
+}
+
+/* Container do jogo - fundo branco padrão */
+.game-container {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 1000px;
+  width: 95%;
+}
+
+/* Telas do jogo */
+.game-screen {
+  display: none;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.game-screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Cabeçalho do jogo */
+.game-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--biology-border);
+  position: relative;
+  width: 100%;
+}
+
+.game-header::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100px;
+  height: 3px;
+  background-color: var(--biology-primary);
+  border-radius: 3px;
+}
+
+.game-header h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.8rem;
+  margin-left: 15px;
+  color: var(--biology-primary);
+  flex-grow: 1;
+}
+
+/* Botão voltar */
+.back-button {
+  display: flex;
+  align-items: center;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+.back-button svg {
+  width: 24px;
+  height: 24px;
+  margin-right: 5px;
+  fill: currentColor;
+}
+
+.back-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: translateX(-5px);
+}
+
+/* Tela inicial */
+.game-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.game-logo {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  background-color: var(--biology-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(142, 68, 173, 0.3);
+}
+
+.icon-large {
+  width: 50px;
+  height: 50px;
+  fill: white;
+}
+
+.game-intro h1 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: var(--biology-primary);
+}
+
+.game-intro p {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* Seção de opções */
+.options-section {
+  margin: 20px 0;
+}
+
+.difficulty-selection {
+  margin-bottom: 25px;
+}
+
+.difficulty-selection h3 {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.difficulty-options {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* Botões de dificuldade */
+.difficulty-btn {
+  background-color: var(--biology-light);
+  color: var(--biology-primary);
+  border: 2px solid var(--biology-border);
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Exo 2", sans-serif;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.difficulty-btn:hover {
+  background-color: var(--biology-border);
+  transform: translateY(-2px);
+}
+
+.difficulty-btn.selected {
+  background-color: var(--biology-primary);
+  color: white;
+  box-shadow: 0 4px 8px rgba(142, 68, 173, 0.3);
+}
+
+/* Botão iniciar jogo */
+.start-game-btn {
+  background-color: var(--biology-primary);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Exo 2", sans-serif;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  box-shadow: 0 4px 8px rgba(142, 68, 173, 0.3);
+}
+
+.start-game-btn:hover {
+  background-color: var(--biology-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(142, 68, 173, 0.4);
+}
+
+.start-game-btn:active {
+  transform: translateY(1px);
+}
+
+/* Instruções do jogo */
+.game-instructions {
+  margin-top: 30px;
+  background-color: var(--biology-light);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: left;
+  border-left: 4px solid var(--biology-primary);
+}
+
+.game-instructions h3 {
+  color: var(--biology-primary);
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.game-instructions ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.game-instructions li {
+  margin-bottom: 8px;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* Interface do jogo */
+.game-ui-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 10px 15px;
+  background-color: var(--biology-light);
+  border-radius: 10px;
+  border: 1px solid var(--biology-border);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.game-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.game-stat svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--biology-primary);
+}
+
+.game-stat span {
+  font-weight: bold;
+  color: var(--biology-primary);
+}
+
+.pause-btn {
+  background-color: var(--biology-primary);
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pause-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: white;
+}
+
+.pause-btn:hover {
+  background-color: var(--biology-secondary);
+  transform: scale(1.1);
+}
+
+/* Tabuleiro do jogo */
+#memory-board-container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+#memory-board {
+  display: grid;
+  gap: 15px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Tamanho do tabuleiro baseado na dificuldade */
+#memory-board.difficulty-easy {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 600px;
+}
+
+#memory-board.difficulty-medium {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 700px;
+}
+
+#memory-board.difficulty-hard {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 800px;
+}
+
+/* Cartas */
+.memory-card {
+  aspect-ratio: 3/4;
+  perspective: 1000px;
+  cursor: pointer;
+  position: relative;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.memory-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card.matched .card-inner {
+  transform: rotateY(180deg);
+  box-shadow: 0 0 15px var(--biology-primary);
+}
+
+.memory-card.matched {
+  cursor: default;
+  pointer-events: none;
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card-back {
+  background: linear-gradient(
+    135deg,
+    var(--biology-primary),
+    var(--biology-secondary)
+  );
+  border: 2px solid white;
+}
+
+.card-back::after {
+  content: "";
+  width: 50%;
+  height: 50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6.5,10H4.5V17H6.5V10M12.5,10H10.5V17H12.5V10M21,5H18V17H21V5M3,19V5H1V19A2,2 0 0,0 3,21H21A2,2 0 0,0 23,19H3M15.5,10H13.5V17H15.5V10M9,10H7V17H9V10Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.6;
+}
+
+.card-front {
+  background-color: white;
+  border: 2px solid var(--biology-border);
+  transform: rotateY(180deg);
+  flex-direction: column;
+  padding: 8px;
+  text-align: center;
+}
+
+.card-image {
+  width: 70%;
+  height: 60%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-bottom: 5px;
+}
+
+.card-title {
+  font-family: "Exo 2", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  margin-top: auto;
+}
+
+.card-type {
+  font-family: "Exo 2", sans-serif;
+  font-size: 10px;
+  color: var(--biology-primary);
+  background-color: var(--biology-light);
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-top: 5px;
+}
+
+/* Linhas de conexão */
+.connection-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Tela de pausa */
+.pause-menu {
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 400px;
+  margin: 40px auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.pause-menu h2 {
+  font-family: "Orbitron", sans-serif;
+  color: var(--biology-primary);
+  margin-bottom: 25px;
+}
+
+.menu-btn {
+  background-color: var(--biology-primary);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Exo 2", sans-serif;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: block;
+  width: 80%;
+  margin: 15px auto;
+}
+
+.menu-btn:hover {
+  background-color: var(--biology-secondary);
+  transform: translateY(-2px);
+}
+
+/* Tela de fim de jogo */
+.game-over-container {
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 500px;
+  margin: 20px auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.game-over-container h2 {
+  font-family: "Orbitron", sans-serif;
+  color: var(--biology-primary);
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.game-over-container p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.final-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat-item {
+  background-color: var(--biology-light);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--biology-border);
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.stat-item span {
+  font-weight: bold;
+  color: var(--biology-primary);
+  margin-left: 5px;
+}
+
+/* High Scores */
+.high-scores-section {
+  margin: 25px 0;
+}
+
+.high-scores-section h3 {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+#high-scores-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 auto;
+}
+
+#high-scores-table th,
+#high-scores-table td {
+  padding: 10px 8px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+#high-scores-table th {
+  background-color: var(--biology-light);
+  color: var(--biology-primary);
+  font-weight: 600;
+}
+
+#high-scores-table td {
+  color: #666;
+}
+
+/* Botões de fim de jogo */
+.game-over-buttons {
+  margin-top: 25px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .game-header h2 {
+    font-size: 1.5rem;
+  }
+
+  #memory-board {
+    gap: 10px;
+  }
+
+  #memory-board.difficulty-easy,
+  #memory-board.difficulty-medium,
+  #memory-board.difficulty-hard {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 500px;
+  }
+
+  .card-title {
+    font-size: 12px;
+  }
+
+  .card-type {
+    font-size: 8px;
+  }
+
+  .final-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .game-ui-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pause-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-container {
+    padding: 15px;
+  }
+
+  .game-screen {
+    padding: 15px;
+  }
+
+  .game-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .game-header h2 {
+    font-size: 1.3rem;
+    margin-left: 0;
+    margin-top: 10px;
+  }
+
+  .game-logo {
+    width: 70px;
+    height: 70px;
+  }
+
+  .icon-large {
+    width: 40px;
+    height: 40px;
+  }
+
+  .game-intro h1 {
+    font-size: 1.6rem;
+  }
+
+  .difficulty-options {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .difficulty-btn {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  #memory-board.difficulty-easy,
+  #memory-board.difficulty-medium,
+  #memory-board.difficulty-hard {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    max-width: 300px;
+  }
+
+  .card-front span {
+    font-size: 0.6rem;
+  }
+
+  .pause-menu,
+  .game-over-container {
+    padding: 20px;
+  }
+
+  .menu-btn {
+    width: 100%;
+  }
+}

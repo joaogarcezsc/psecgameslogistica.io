@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSEC Games - EquaScape</title>]
+    <link rel="shortcut icon" href="img/psecgameslogo.svg" type="image/x-icon">
+    <link rel="stylesheet" href="../../../styles/style.css">
+    <link rel="stylesheet" href="equaescape.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700&family=Orbitron:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <header class="header">
+        <div class="logo-container">
+            <a href="../../../index.html" class="logo-link">
+                <div class="logo">PSEC Games</div>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="game-container">
+            <div class="game-header mathematics-header">
+                <a href="../matematica.html" class="back-button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                    </svg>
+                    Voltar para Matemática
+                </a>
+                <h2>EquaScape</h2>
+            </div>
+
+            <!-- Tela de início do jogo -->
+            <div id="game-start-screen" class="game-screen active">
+                <div class="game-intro">
+                    <div class="game-logo">
+                        <svg class="icon-large" viewBox="0 0 24 24">
+                            <path d="M14,12H15.5V14.82L17.94,16.23L17.19,17.53L14,15.69V12M4,2H18A2,2 0 0,1 20,4V10.1C21.24,11.36 22,13.09 22,15A7,7 0 0,1 15,22C13.09,22 11.36,21.24 10.1,20H4A2,2 0 0,1 2,18V4A2,2 0 0,1 4,2M4,4V18H8.67C8.24,17.09 8,16.07 8,15C8,12.07 9.57,9.58 12,8.29V6H16.18C17.3,6.9 18.11,8.28 18.29,9.88C19.33,10.07 20.23,10.57 21,11.31V4H4M15,13A2,2 0 0,0 13,15A2,2 0 0,0 15,17A2,2 0 0,0 17,15A2,2 0 0,0 15,13Z" />
+                        </svg>
+                    </div>
+                    <h1>EquaScape</h1>
+                    <p>Escape room matemático: resolva equações, desvende enigmas e encontre a saída!</p>
+
+                    <div class="difficulty-selection">
+                        <h3>Escolha a dificuldade:</h3>
+                        <div class="difficulty-options">
+                            <button class="difficulty-btn" data-difficulty="easy">Fácil</button>
+                            <button class="difficulty-btn" data-difficulty="medium">Médio</button>
+                            <button class="difficulty-btn" data-difficulty="hard">Avançado</button>
+                        </div>
+                    </div>
+
+                    <div class="character-selection">
+                        <h3>Escolha seu personagem:</h3>
+                        <div class="character-options">
+                            <div class="character-option selected" data-character="1">
+                                <div class="character-avatar character-1"></div>
+                            </div>
+                            <div class="character-option" data-character="2">
+                                <div class="character-avatar character-2"></div>
+                            </div>
+                            <div class="character-option" data-character="3">
+                                <div class="character-avatar character-3"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="start-game-btn" class="start-game-btn">Iniciar Jogo</button>
+
+                    <div class="game-instructions">
+                        <h3>Como jogar:</h3>
+                        <ul>
+                            <li>Use as teclas <span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> ou <span class="key">↑</span><span class="key">←</span><span class="key">↓</span><span class="key">→</span> para mover seu personagem</li>
+                            <li>Aproxime-se dos desafios e pressione <span class="key">E</span> para interagir</li>
+                            <li>Resolva todos os desafios matemáticos para escapar da sala</li>
+                            <li>Quanto mais rápido você resolver, melhor será sua pontuação!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tela principal do jogo -->
+            <div id="game-main-screen" class="game-screen">
+                <div class="game-ui-top">
+                    <div class="game-timer">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
+                        </svg>
+                        <span id="timer">00:00</span>
+                    </div>
+                    <div class="game-progress">
+                        <div class="progress-label">Progresso:</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-text"><span id="challenges-solved">0</span>/<span id="total-challenges">5</span></div>
+                    </div>
+                    <div class="game-difficulty">
+                        <span id="difficulty-display">Médio</span>
+                    </div>
+                </div>
+
+                <div id="game-canvas-container">
+                    <canvas id="game-canvas"></canvas>
+                    <div class="interaction-hint hidden">
+                        Pressione <span class="key">E</span> para interagir
+                    </div>
+                </div>
+
+                <!-- Modal de desafio matemático -->
+                <div id="challenge-modal" class="modal hidden">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 id="challenge-title">Desafio Matemático</h3>
+                            <div class="challenge-difficulty"></div>
+                        </div>
+                        <div class="modal-body">
+                            <div id="challenge-description">Resolva a equação abaixo:</div>
+                            <div id="challenge-equation">2x + 5 = 15</div>
+                            <div class="challenge-input-container">
+                                <label for="challenge-answer">Sua resposta:</label>
+                                <input type="text" id="challenge-answer" placeholder="Digite sua resposta...">
+                            </div>
+                            <div id="challenge-feedback" class="hidden"></div>
+                        </div>
+                        <div class="modal-footer">
+                            <button id="submit-answer-btn">Verificar</button>
+                            <button id="close-modal-btn">Fechar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botão de pausa -->
+                <button id="pause-btn" class="pause-btn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M14,19H18V5H14M6,19H10V5H6V19Z" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Tela de pausa -->
+            <div id="pause-screen" class="game-screen">
+                <div class="pause-menu">
+                    <h2>Jogo Pausado</h2>
+                    <button id="resume-btn" class="menu-btn">Continuar</button>
+                    <button id="restart-btn" class="menu-btn">Reiniciar</button>
+                    <button id="exit-btn" class="menu-btn">Sair do Jogo</button>
+                </div>
+            </div>
+
+            <!-- Tela de fim de jogo -->
+            <div id="game-over-screen" class="game-screen">
+                <div class="game-over-container">
+                    <h2 id="game-over-title">Parabéns! Você Escapou!</h2>
+
+                    <div class="game-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Tempo Total:</div>
+                            <div id="final-time" class="stat-value">03:45</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Desafios Resolvidos:</div>
+                            <div id="final-challenges" class="stat-value">5/5</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tentativas:</div>
+                            <div id="final-attempts" class="stat-value">7</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Dificuldade:</div>
+                            <div id="final-difficulty" class="stat-value">Médio</div>
+                        </div>
+                    </div>
+
+                    <div class="high-scores">
+                        <h3>Melhores Tempos</h3>
+                        <table id="high-scores-table">
+                            <thead>
+                                <tr>
+                                    <th>Posição</th>
+                                    <th>Tempo</th>
+                                    <th>Dificuldade</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Será preenchido via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="game-over-buttons">
+                        <button id="play-again-btn" class="menu-btn">Jogar Novamente</button>
+                        <button id="change-difficulty-btn" class="menu-btn">Mudar Dificuldade</button>
+                        <button id="exit-to-menu-btn" class="menu-btn">Voltar ao Menu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-section">
+            <div class="logo-senai">SENAI</div>
+        </div>
+           <div class="footer-section credits">
+            <p>Desenvolvido por EMIDES2AM</p>
+            <p>Professor: Valdenilson Brito</p>
+            <p>Desenvolvedor: João Manoel</p>
+        </div>
+        <div class="footer-section">
+            <div class="logo-mundo-senai">Mundo SENAI</div>
+        </div>
+    </footer>
+    <script src="equascape.js"></script>
+    <script src="../../../script/script.js"></script>
+</body>
+
+</html>

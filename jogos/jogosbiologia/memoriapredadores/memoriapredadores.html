@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSEC Games - Memória dos Habitats</title>
+    <!-- Estilo Geral -->
+    <link rel="stylesheet" href="memoriadacadeia.css">
+    <!-- Estilo Específico do Jogo -->
+    <link rel="stylesheet" href="../../../styles/style.css">
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700&family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Partículas (Opcional, mas mantém padrão) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <!-- Cabeçalho Padrão -->
+    <header class="header">
+        <div class="logo-container">
+            <a href="../../../index.html" class="logo-link">
+                <div class="logo">PSEC Games</div>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="game-container biology-theme">
+            <!-- Cabeçalho do Jogo -->
+            <div class="game-header biology-header">
+                <a href="../biologia.html" class="back-button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                    </svg>
+                    Voltar para Biologia
+                </a>
+                <h2>Memória dos Habitats</h2>
+            </div>
+
+            <!-- Tela de Início -->
+            <div id="start-screen" class="game-screen active">
+                <div class="game-intro">
+                    <div class="game-logo biology-color">
+                        <!-- Ícone de Habitat -->
+                        <svg class="icon-large" viewBox="0 0 24 24">
+                            <path d="M6.5,10H4.5V17H6.5V10M12.5,10H10.5V17H12.5V10M21,5H18V17H21V5M3,19V5H1V19A2,2 0 0,0 3,21H21A2,2 0 0,0 23,19H3M15.5,10H13.5V17H15.5V10M9,10H7V17H9V10Z" />
+                        </svg>
+                    </div>
+                    <h1>Memória dos Habitats</h1>
+                    <p>Teste sua memória encontrando os pares de animais e seus habitats naturais!</p>
+
+                    <div class="options-section">
+                        <div class="difficulty-selection">
+                            <h3>Dificuldade:</h3>
+                            <div class="difficulty-options">
+                                <button class="difficulty-btn" data-difficulty="easy">Fácil (4 Pares)</button>
+                                <button class="difficulty-btn selected" data-difficulty="medium">Médio (6 Pares)</button>
+                                <button class="difficulty-btn" data-difficulty="hard">Difícil (8 Pares)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="start-game-btn" class="start-game-btn">Iniciar Jogo</button>
+
+                    <div class="game-instructions">
+                        <h3>Como Jogar:</h3>
+                        <ul>
+                            <li>Clique nas cartas para revelá-las.</li>
+                            <li>Encontre o animal e seu habitat correspondente para formar um par.</li>
+                            <li>Memorize a posição das cartas!</li>
+                            <li>Complete o jogo no menor tempo e com menos jogadas!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tela do Jogo -->
+            <div id="game-screen" class="game-screen">
+                <div class="game-ui-top">
+                    <div class="game-stat">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
+                        </svg>
+                        Tempo: <span id="timer">00:00</span>
+                    </div>
+                    <div class="game-stat">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16.23,18L12,15.45L7.77,18L8.89,13.19L5.16,9.96L10.08,9.54L12,5L13.92,9.54L18.84,9.96L15.11,13.19L16.23,18M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+                        </svg>
+                        Jogadas: <span id="moves-count">0</span>
+                    </div>
+                    <div class="game-stat">
+                        Pares: <span id="pairs-found">0</span> / <span id="total-pairs">0</span>
+                    </div>
+                    <button id="pause-btn" class="pause-btn" title="Pausar Jogo">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14,19H18V5H14M6,19H10V5H6V19Z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="memory-board-container">
+                    <div id="memory-board"></div>
+                    <!-- SVG para linhas de conexão será adicionado aqui via JS -->
+                </div>
+            </div>
+
+            <!-- Tela de Pausa -->
+            <div id="pause-screen" class="game-screen">
+                <div class="pause-menu">
+                    <h2>Jogo Pausado</h2>
+                    <button id="resume-btn" class="menu-btn">Continuar</button>
+                    <button id="restart-pause-btn" class="menu-btn">Reiniciar</button>
+                    <button id="exit-pause-btn" class="menu-btn">Sair</button>
+                </div>
+            </div>
+
+            <!-- Tela de Fim de Jogo -->
+            <div id="game-over-screen" class="game-screen">
+                <div class="game-over-container">
+                    <h2>Parabéns!</h2>
+                    <p id="game-over-message">Você encontrou todos os pares!</p>
+
+                    <div class="final-stats">
+                        <div class="stat-item">Tempo: <span id="final-time">00:00</span></div>
+                        <div class="stat-item">Jogadas: <span id="final-moves">0</span></div>
+                        <div class="stat-item">Dificuldade: <span id="final-difficulty">Médio</span></div>
+                    </div>
+
+                    <!-- Opcional: High Scores -->
+                    <div class="high-scores-section">
+                        <h3>Melhores Pontuações (<span id="highscore-difficulty">Médio</span>)</h3>
+                        <table id="high-scores-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Jogadas</th>
+                                    <th>Tempo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Linhas adicionadas via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="game-over-buttons">
+                        <button id="play-again-btn" class="menu-btn">Jogar Novamente</button>
+                        <button id="change-settings-btn" class="menu-btn">Mudar Dificuldade</button>
+                        <a href="../biologia.html" class="menu-btn">Voltar para Biologia</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Rodapé Padrão -->
+    <footer class="footer">
+        <div class="footer-section">
+            <div class="logo-senai">SENAI</div>
+        </div>
+           <div class="footer-section credits">
+            <p>Desenvolvido por EMIDES2AM</p>
+            <p>Professor: Valdenilson Brito</p>
+            <p>Desenvolvedor: João Manoel</p>
+        </div>
+        <div class="footer-section">
+            <div class="logo-mundo-senai">Mundo SENAI</div>
+        </div>
+    </footer>
+
+    <!-- Script do Jogo -->
+    <script src="memoriadacadeia.js"></script>
+    <script src="../../../script/script.js"></script>
+    <script>
+        // Inicializa partículas (se o script particles.min.js estiver carregado)
+        if (typeof particlesJS !== 'undefined') {
+            particlesJS("particles-js", {
+                particles: {
+                    number: { value: 50, density: { enable: true, value_area: 800 } },
+                    color: { value: ["#4CD964", "#5AC8FA", "#8E44AD", "#FF2D55"] }, // Cores PSEC
+                    shape: { type: "circle" },
+                    opacity: { value: 0.4, random: true, anim: { enable: false } },
+                    size: { value: 3, random: true, anim: { enable: false } },
+                    line_linked: { enable: true, distance: 150, color: "#8E44AD", opacity: 0.2, width: 1 }, // Cor Biologia
+                    move: { enable: true, speed: 1, direction: "none", random: true, straight: false, out_mode: "out", bounce: false }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: { onhover: { enable: false }, onclick: { enable: false }, resize: true },
+                },
+                retina_detect: true
+            });
+        }
+    </script>
+</body>
+
+</html>

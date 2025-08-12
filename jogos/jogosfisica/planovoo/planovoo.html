@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSEC Games - Plano de Voo</title>
+    <!-- Estilo Geral -->
+    <link rel="stylesheet" href="../../../styles/style.css">
+    <!-- Estilo Específico do Jogo -->
+    <link rel="stylesheet" href="planovoo.css">
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;700&family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Partículas (Opcional, mas mantém padrão) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <!-- Cabeçalho Padrão -->
+    <header class="header">
+        <div class="logo-container">
+            <a href="../../../index.html" class="logo-link">
+                <div class="logo">PSEC Games</div>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="game-container physics-theme">
+            <!-- Cabeçalho do Jogo -->
+            <div class="game-header physics-header">
+                <a href="../fisica.html" class="back-button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z" />
+                    </svg>
+                    Voltar para Física
+                </a>
+                <h2>Plano de Voo</h2>
+            </div>
+
+            <!-- Tela de Início -->
+            <div id="start-screen" class="game-screen active">
+                <div class="game-intro">
+                    <div class="game-logo physics-color">
+                        <!-- Ícone de Avião/Vetor -->
+                        <svg class="icon-large" viewBox="0 0 24 24">
+                            <path d="M22,16V14L20.81,14.07C20.61,13.27 20.34,12.53 20,11.81L21.39,10.42L19.96,9L18.58,10.38C17.86,10.04 17.12,9.77 16.32,9.57L16.39,8.36H14.39L14.46,9.57C13.66,9.77 12.92,10.04 12.2,10.38L10.82,9L9.4,10.42L10.79,11.81C10.45,12.53 10.18,13.27 9.97,14.07L8.77,14H8.76V16L9.97,15.93C10.18,16.73 10.45,17.47 10.79,18.19L9.4,19.58L10.82,21L12.2,19.62C12.92,19.96 13.66,20.23 14.46,20.43L14.39,21.64H16.39L16.32,20.43C17.12,20.23 17.86,19.96 18.58,19.62L19.96,21L21.39,19.58L20,18.19C20.34,17.47 20.61,16.73 20.81,15.93L22,16Z" />
+                        </svg>
+                    </div>
+                    <h1>Plano de Voo</h1>
+                    <p>Aprenda sobre vetores traçando rotas de voo e calculando deslocamentos em um plano cartesiano!</p>
+
+                    <div class="options-section">
+                        <div class="difficulty-selection">
+                            <h3>Dificuldade:</h3>
+                            <div class="difficulty-options">
+                                <button class="difficulty-btn selected" data-difficulty="easy">Fácil</button>
+                                <button class="difficulty-btn" data-difficulty="medium">Médio</button>
+                                <button class="difficulty-btn" data-difficulty="hard">Difícil</button>
+                            </div>
+                        </div>
+
+                        <div class="mode-selection">
+                            <h3>Modo de Jogo:</h3>
+                            <div class="mode-options">
+                                <button class="mode-btn selected" data-mode="practice">Prática</button>
+                                <button class="mode-btn" data-mode="learning">Aprendizado</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="start-game-btn" class="start-game-btn">Iniciar Jogo</button>
+                        <button id="tutorial-btn" class="tutorial-btn">Tutorial de Vetores</button>
+                    </div>
+
+                    <div class="game-instructions">
+                        <h3>Como Jogar:</h3>
+                        <ul>
+                            <li><strong>Fácil:</strong> Trace o vetor de deslocamento direto entre os pontos A e B.</li>
+                            <li><strong>Médio:</strong> Compense o vetor do vento para chegar ao ponto B.</li>
+                            <li><strong>Difícil:</strong> Calcule tanto o vetor de deslocamento quanto o vetor do vento.</li>
+                            <li>No modo <strong>Prática</strong>, use os controles para definir direção e magnitude do vetor.</li>
+                            <li>No modo <strong>Aprendizado</strong>, calcule e insira diretamente os componentes X e Y do vetor.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tela de Tutorial -->
+            <div id="tutorial-screen" class="game-screen">
+                <div class="tutorial-container">
+                    <h2>Tutorial: Entendendo Vetores</h2>
+
+                    <div class="tutorial-section">
+                        <h3>O que são Vetores?</h3>
+                        <p>Vetores são grandezas que possuem <strong>magnitude</strong> (tamanho) e <strong>direção</strong>. Diferente de grandezas escalares (como temperatura), os vetores indicam não apenas "quanto", mas também "para onde".</p>
+                        <div class="tutorial-image">
+                            <div class="vector-example">
+                                <svg viewBox="0 0 200 100">
+                                    <defs>
+                                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                            <polygon points="0 0, 10 3.5, 0 7" fill="#5AC8FA" />
+                                        </marker>
+                                    </defs>
+                                    <line x1="20" y1="50" x2="180" y2="50" stroke="#5AC8FA" stroke-width="2" marker-end="url(#arrowhead)" />
+                                    <text x="100" y="30" text-anchor="middle" fill="#5AC8FA">Vetor</text>
+                                    <text x="100" y="80" text-anchor="middle" fill="#666">Magnitude = 5 unidades</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-section">
+                        <h3>Componentes de um Vetor</h3>
+                        <p>Todo vetor pode ser decomposto em componentes horizontais (X) e verticais (Y). Estas componentes são fundamentais para cálculos vetoriais.</p>
+                        <div class="tutorial-image">
+                            <div class="vector-example">
+                                <svg viewBox="0 0 200 150">
+                                    <defs>
+                                        <marker id="arrowhead2" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                            <polygon points="0 0, 10 3.5, 0 7" fill="#5AC8FA" />
+                                        </marker>
+                                    </defs>
+                                    <!-- Eixos -->
+                                    <line x1="20" y1="130" x2="180" y2="130" stroke="#999" stroke-width="1" />
+                                    <line x1="20" y1="130" x2="20" y2="20" stroke="#999" stroke-width="1" />
+                                    <text x="175" y="145" text-anchor="middle" fill="#999">X</text>
+                                    <text x="10" y="25" text-anchor="middle" fill="#999">Y</text>
+
+                                    <!-- Vetor principal -->
+                                    <line x1="20" y1="130" x2="140" y2="50" stroke="#5AC8FA" stroke-width="2" marker-end="url(#arrowhead2)" />
+
+                                    <!-- Componentes -->
+                                    <line x1="20" y1="130" x2="140" y2="130" stroke="#FF9800" stroke-width="2" stroke-dasharray="5,3" />
+                                    <line x1="140" y1="130" x2="140" y2="50" stroke="#4CAF50" stroke-width="2" stroke-dasharray="5,3" />
+
+                                    <text x="80" y="145" text-anchor="middle" fill="#FF9800">Componente X</text>
+                                    <text x="155" y="90" text-anchor="middle" fill="#4CAF50">Componente Y</text>
+                                    <text x="80" y="40" text-anchor="middle" fill="#5AC8FA">Vetor</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-section">
+                        <h3>Cálculo de Componentes</h3>
+                        <p>Para um vetor com magnitude <strong>V</strong> e ângulo <strong>θ</strong> (em relação ao eixo X positivo):</p>
+                        <div class="formula-box">
+                            <p>Componente X = V × cos(θ)</p>
+                            <p>Componente Y = V × sen(θ)</p>
+                        </div>
+                        <p>Por exemplo, um vetor com magnitude 5 e ângulo 30° tem:</p>
+                        <div class="formula-box">
+                            <p>X = 5 × cos(30°) = 5 × 0,866 = 4,33</p>
+                            <p>Y = 5 × sen(30°) = 5 × 0,5 = 2,5</p>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-section">
+                        <h3>Soma de Vetores</h3>
+                        <p>Para somar dois vetores, somamos suas componentes X e Y separadamente:</p>
+                        <div class="formula-box">
+                            <p>Vetor Resultante X = Vetor1 X + Vetor2 X</p>
+                            <p>Vetor Resultante Y = Vetor1 Y + Vetor2 Y</p>
+                        </div>
+                        <div class="tutorial-image">
+                            <div class="vector-example">
+                                <svg viewBox="0 0 200 150">
+                                    <defs>
+                                        <marker id="arrowhead3" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                            <polygon points="0 0, 10 3.5, 0 7" fill="#5AC8FA" />
+                                        </marker>
+                                        <marker id="arrowhead4" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                            <polygon points="0 0, 10 3.5, 0 7" fill="#FF9800" />
+                                        </marker>
+                                        <marker id="arrowhead5" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                            <polygon points="0 0, 10 3.5, 0 7" fill="#E91E63" />
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Vetor 1 -->
+                                    <line x1="20" y1="130" x2="100" y2="90" stroke="#5AC8FA" stroke-width="2" marker-end="url(#arrowhead3)" />
+                                    <text x="60" y="100" text-anchor="middle" fill="#5AC8FA">Vetor 1</text>
+
+                                    <!-- Vetor 2 (a partir do fim do vetor 1) -->
+                                    <line x1="100" y1="90" x2="150" y2="50" stroke="#FF9800" stroke-width="2" marker-end="url(#arrowhead4)" />
+                                    <text x="125" y="60" text-anchor="middle" fill="#FF9800">Vetor 2</text>
+
+                                    <!-- Vetor Resultante -->
+                                    <line x1="20" y1="130" x2="150" y2="50" stroke="#E91E63" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowhead5)" />
+                                    <text x="85" y="40" text-anchor="middle" fill="#E91E63">Resultante</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-section">
+                        <h3>Aplicação no Jogo</h3>
+                        <p>No jogo Plano de Voo:</p>
+                        <ul>
+                            <li>O <strong>vetor de deslocamento</strong> é o que você controla diretamente.</li>
+                            <li>O <strong>vetor do vento</strong> é uma força externa que afeta a trajetória.</li>
+                            <li>O <strong>vetor resultante</strong> é a soma dos dois e determina onde o avião realmente vai.</li>
+                        </ul>
+                        <p>Para chegar ao destino, você precisa calcular um vetor de deslocamento que, quando somado ao vetor do vento, resulte exatamente no vetor que liga o ponto A ao ponto B.</p>
+                    </div>
+
+                    <div class="tutorial-section">
+                        <h3>Exemplo Prático</h3>
+                        <p>Se você precisa ir do ponto A(0,0) ao ponto B(5,3) e há um vento com componentes (1,2):</p>
+                        <div class="formula-box">
+                            <p>Vetor AB = (5,3)</p>
+                            <p>Vetor do Vento = (1,2)</p>
+                            <p>Vetor de Deslocamento = AB - Vento = (5,3) - (1,2) = (4,1)</p>
+                        </div>
+                        <p>Portanto, você deve configurar seu vetor de deslocamento para (4,1) para chegar exatamente ao ponto B.</p>
+                    </div>
+
+                    <button id="back-to-menu-btn" class="menu-btn">Voltar ao Menu</button>
+                </div>
+            </div>
+
+            <!-- Tela do Jogo -->
+            <div id="game-screen" class="game-screen">
+                <div class="game-ui-top">
+                    <div class="game-stat">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z" />
+                        </svg>
+                        Tempo: <span id="timer">00:00</span>
+                    </div>
+                    <div class="game-stat">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16.23,18L12,15.45L7.77,18L8.89,13.19L5.16,9.96L10.08,9.54L12,5L13.92,9.54L18.84,9.96L15.11,13.19L16.23,18M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+                        </svg>
+                        Nível: <span id="level-display">1</span>
+                    </div>
+                    <div class="game-stat">
+                        Pontos: <span id="score-display">0</span>
+                    </div>
+                    <button id="pause-btn" class="pause-btn" title="Pausar Jogo">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14,19H18V5H14M6,19H10V5H6V19Z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="game-board-container">
+                    <div id="game-board">
+                        <!-- O plano cartesiano e elementos do jogo serão renderizados aqui via JS -->
+                        <canvas id="game-canvas"></canvas>
+                        <div id="point-a" class="point origin">A</div>
+                        <div id="point-b" class="point destination">B</div>
+                        <div id="airplane" class="airplane">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21,16V14L18.61,14L17.61,11H19.61V9H17.11L16.61,7H14.61L15.11,9H9.61L10.11,7H8.11L7.61,9H5.11V11H7.11L6.11,14H3.61V16H6.11L7.11,19H9.11L8.11,16H13.61L12.61,19H14.61L15.61,16H18.11Z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Controles de Vetor - Modo Prática -->
+                    <div id="practice-controls" class="control-panel">
+                        <h3>Controles de Vetor</h3>
+                        <div class="vector-input-group">
+                            <label for="vector-angle">Ângulo (graus):</label>
+                            <input type="range" id="vector-angle" min="0" max="359" value="0">
+                            <span id="vector-angle-display">0°</span>
+                        </div>
+                        <div class="vector-input-group">
+                            <label for="vector-magnitude">Magnitude:</label>
+                            <input type="range" id="vector-magnitude" min="1" max="10" value="5">
+                            <span id="vector-magnitude-display">5</span>
+                        </div>
+                        <div class="vector-info">
+                            <div>Componente X: <span id="vector-x-display">0</span></div>
+                            <div>Componente Y: <span id="vector-y-display">0</span></div>
+                        </div>
+                        <div class="button-group">
+                            <button id="verify-btn" class="action-btn">Verificar</button>
+                            <button id="reset-btn" class="action-btn">Reiniciar</button>
+                        </div>
+                    </div>
+
+                    <!-- Controles de Vetor - Modo Aprendizado -->
+                    <div id="learning-controls" class="control-panel" style="display: none;">
+                        <h3>Cálculo de Vetor</h3>
+                        <div class="vector-input-group">
+                            <label for="vector-x-input">Componente X:</label>
+                            <input type="number" id="vector-x-input" step="0.1" value="0">
+                        </div>
+                        <div class="vector-input-group">
+                            <label for="vector-y-input">Componente Y:</label>
+                            <input type="number" id="vector-y-input" step="0.1" value="0">
+                        </div>
+                        <div class="vector-info">
+                            <div>Magnitude: <span id="calculated-magnitude-display">0</span></div>
+                            <div>Ângulo: <span id="calculated-angle-display">0°</span></div>
+                        </div>
+                        <div class="button-group">
+                            <button id="verify-calc-btn" class="action-btn">Verificar</button>
+                            <button id="reset-calc-btn" class="action-btn">Reiniciar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="level-info" class="info-panel">
+                    <h3>Informações do Nível</h3>
+                    <div id="level-description">
+                        <!-- Descrição do nível atual será inserida aqui via JS -->
+                    </div>
+                    <div class="coordinates-info">
+                        <div>Ponto A: (<span id="point-a-coords">0, 0</span>)</div>
+                        <div>Ponto B: (<span id="point-b-coords">0, 0</span>)</div>
+                        <div id="wind-info" class="wind-info">Vento: <span id="wind-vector">0, 0</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tela de Pausa -->
+            <div id="pause-screen" class="game-screen">
+                <div class="pause-menu">
+                    <h2>Jogo Pausado</h2>
+                    <button id="resume-btn" class="menu-btn">Continuar</button>
+                    <button id="restart-pause-btn" class="menu-btn">Reiniciar</button>
+                    <button id="tutorial-pause-btn" class="menu-btn">Tutorial</button>
+                    <button id="exit-pause-btn" class="menu-btn">Sair</button>
+                </div>
+            </div>
+
+            <!-- Tela de Fim de Jogo -->
+            <div id="game-over-screen" class="game-screen">
+                <div class="game-over-container">
+                    <h2>Missão Completa!</h2>
+                    <p id="game-over-message">Você completou todos os níveis!</p>
+
+                    <div class="final-stats">
+                        <div class="stat-item">Tempo Total: <span id="final-time">00:00</span></div>
+                        <div class="stat-item">Pontuação: <span id="final-score">0</span></div>
+                        <div class="stat-item">Dificuldade: <span id="final-difficulty">Fácil</span></div>
+                    </div>
+
+                    <div class="vector-lesson">
+                        <h3>O que você aprendeu:</h3>
+                        <p>Vetores são grandezas que possuem módulo, direção e sentido. No contexto de deslocamento, o vetor resultante representa o caminho mais curto entre dois pontos.</p>
+                        <p>Quando há forças externas (como o vento), é necessário calcular a soma vetorial para determinar o vetor resultante.</p>
+                    </div>
+
+                    <div class="game-over-buttons">
+                        <button id="play-again-btn" class="menu-btn">Jogar Novamente</button>
+                        <button id="change-settings-btn" class="menu-btn">Mudar Dificuldade</button>
+                        <a href="../fisica.html" class="menu-btn">Voltar para Física</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tela de Feedback -->
+            <div id="feedback-screen" class="game-screen">
+                <div class="feedback-container">
+                    <div id="feedback-success" class="feedback-message success">
+                        <h2>Correto!</h2>
+                        <p>Seu cálculo vetorial está correto! O avião chegou ao destino.</p>
+                        <div class="vector-explanation">
+                            <h3>Explicação:</h3>
+                            <p id="success-explanation">
+                                <!-- Explicação do cálculo correto será inserida aqui via JS -->
+                            </p>
+                        </div>
+                        <button id="next-level-btn" class="menu-btn">Próximo Nível</button>
+                    </div>
+
+                    <div id="feedback-error" class="feedback-message error">
+                        <h2>Incorreto</h2>
+                        <p>Seu cálculo vetorial não está correto. O avião não chegou ao destino.</p>
+                        <div class="vector-explanation">
+                            <h3>Dica:</h3>
+                            <p id="error-explanation">
+                                <!-- Dica para o cálculo correto será inserida aqui via JS -->
+                            </p>
+                        </div>
+                        <button id="try-again-btn" class="menu-btn">Tentar Novamente</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-section">
+            <div class="logo-senai">SENAI</div>
+        </div>
+           <div class="footer-section credits">
+            <p>Desenvolvido por EMIDES2AM</p>
+            <p>Professor: Valdenilson Brito</p>
+            <p>Desenvolvedor: João Manoel</p>
+        </div>
+        <div class="footer-section">
+            <div class="logo-mundo-senai">Mundo SENAI</div>
+        </div>
+    </footer>
+
+    <!-- Script do Jogo -->
+    <script src="../../../script/script.js"></script>
+    <script src="planovoo.js"></script>
+    <script>
+        // Inicializa partículas (se o script particles.min.js estiver carregado)
+        if (typeof particlesJS !== 'undefined') {
+            particlesJS("particles-js", {
+                particles: {
+                    number: { value: 50, density: { enable: true, value_area: 800 } },
+                    color: { value: ["#4CD964", "#5AC8FA", "#8E44AD", "#FF2D55"] }, // Cores PSEC
+                    shape: { type: "circle" },
+                    opacity: { value: 0.4, random: true, anim: { enable: false } },
+                    size: { value: 3, random: true, anim: { enable: false } },
+                    line_linked: { enable: true, distance: 150, color: "#5AC8FA", opacity: 0.2, width: 1 }, // Cor Física
+                    move: { enable: true, speed: 1, direction: "none", random: true, straight: false, out_mode: "out", bounce: false }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: { onhover: { enable: false }, onclick: { enable: false }, resize: true },
+                },
+                retina_detect: true
+            });
+        }
+    </script>
+</body>
+
+</html>

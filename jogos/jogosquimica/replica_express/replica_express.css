@@ -1,0 +1,882 @@
+/* Estilos para o jogo Réplica Express - PSEC Games */
+
+/* Variáveis específicas do jogo */
+:root {
+  /* Cores da Química (rosa/roxo) */
+  --chemistry-primary: #e91e63;
+  --chemistry-secondary: #ff4081;
+  --chemistry-light: rgba(233, 30, 99, 0.1);
+  --chemistry-border: rgba(233, 30, 99, 0.3);
+
+  /* Cores para feedback */
+  --success-color: #4cd964;
+  --error-color: #ff3b30;
+
+  /* Cores para componentes */
+  --essence-color: #ff9500;
+  --cosolvent-color: #5ac8fa;
+  --alcohol-color: #efeff4;
+}
+
+/* Container do jogo - fundo branco padrão */
+.game-container {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 1200px;
+  width: 95%;
+}
+
+/* Telas do jogo */
+.game-screen {
+  display: none;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.game-screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Cabeçalho do jogo */
+.game-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--chemistry-border);
+  position: relative;
+  width: 100%;
+}
+
+.game-header::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100px;
+  height: 3px;
+  background-color: var(--chemistry-primary);
+  border-radius: 3px;
+}
+
+.game-header h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.8rem;
+  margin-left: 15px;
+  color: var(--chemistry-primary);
+  flex-grow: 1;
+}
+
+/* Botão voltar */
+.back-button {
+  display: flex;
+  align-items: center;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+.back-button svg {
+  width: 24px;
+  height: 24px;
+  margin-right: 5px;
+  fill: currentColor;
+}
+
+.back-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: translateX(-5px);
+}
+
+/* Tela inicial */
+.game-intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.game-logo {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 20px;
+  background-color: var(--chemistry-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+}
+
+.icon-large {
+  width: 50px;
+  height: 50px;
+  fill: white;
+}
+
+.game-intro h1 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: var(--chemistry-primary);
+}
+
+.game-intro p {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* Botões da tela inicial */
+.game-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.start-game-btn,
+.theory-btn {
+  padding: 12px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Exo 2", sans-serif;
+  font-size: 1.1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.start-game-btn {
+  background-color: var(--chemistry-primary);
+  color: white;
+  border: none;
+}
+
+.theory-btn {
+  background-color: white;
+  color: var(--chemistry-primary);
+  border: 2px solid var(--chemistry-primary);
+}
+
+.start-game-btn:hover {
+  background-color: var(--chemistry-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(233, 30, 99, 0.4);
+}
+
+.theory-btn:hover {
+  background-color: var(--chemistry-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.start-game-btn:active,
+.theory-btn:active {
+  transform: translateY(1px);
+}
+
+/* Tela de Teoria */
+.theory-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.theory-container h2 {
+  font-family: "Orbitron", sans-serif;
+  color: var(--chemistry-primary);
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+}
+
+.theory-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.theory-section {
+  background-color: var(--chemistry-light);
+  border-radius: 10px;
+  padding: 20px;
+  border-left: 4px solid var(--chemistry-primary);
+}
+
+.theory-section h3 {
+  color: var(--chemistry-primary);
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.theory-section p {
+  margin-bottom: 15px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.theory-section ul {
+  margin-bottom: 15px;
+  padding-left: 20px;
+}
+
+.theory-section li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.formula {
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+}
+
+.menu-btn {
+  background-color: var(--chemistry-primary);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Exo 2", sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  display: block;
+  margin: 0 auto;
+}
+
+.menu-btn:hover {
+  background-color: var(--chemistry-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(233, 30, 99, 0.3);
+}
+
+/* Instruções do jogo */
+.game-instructions {
+  margin-top: 30px;
+  background-color: var(--chemistry-light);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: left;
+  border-left: 4px solid var(--chemistry-primary);
+}
+
+.game-instructions h3 {
+  color: var(--chemistry-primary);
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.game-instructions ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.game-instructions li {
+  margin-bottom: 8px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.game-instructions p {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+/* Interface do jogo */
+.game-ui-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 10px 15px;
+  background-color: var(--chemistry-light);
+  border-radius: 10px;
+  border: 1px solid var(--chemistry-border);
+}
+
+.game-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.game-stat svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--chemistry-primary);
+}
+
+.game-stat span {
+  font-weight: bold;
+  color: var(--chemistry-primary);
+}
+
+.restart-btn {
+  background-color: var(--chemistry-primary);
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.restart-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: white;
+}
+
+.restart-btn:hover {
+  background-color: var(--chemistry-secondary);
+  transform: scale(1.1);
+}
+
+/* Cartão do Perfume */
+.perfume-card {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.perfume-header {
+  background-color: var(--chemistry-primary);
+  color: white;
+  padding: 15px 20px;
+  text-align: center;
+}
+
+.perfume-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-family: "Orbitron", sans-serif;
+}
+
+.perfume-content {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20px;
+  gap: 20px;
+}
+
+.perfume-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.perfume-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--chemistry-primary);
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--chemistry-border);
+}
+
+.perfume-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+}
+
+.detail-label {
+  font-weight: bold;
+  color: #555;
+  width: 120px;
+}
+
+.detail-value {
+  color: #333;
+}
+
+/* Área de Cálculo */
+.calculation-area {
+  flex: 1;
+  min-width: 300px;
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+}
+
+.calculation-area h4 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: var(--chemistry-primary);
+  font-size: 1.1rem;
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #555;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  border-color: var(--chemistry-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--chemistry-light);
+}
+
+.total-volume {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: bold;
+  margin: 20px 0;
+  padding: 10px;
+  background-color: #eee;
+  border-radius: 5px;
+  justify-content: center;
+}
+
+#total-volume-display {
+  color: var(--chemistry-primary);
+  font-size: 1.2rem;
+}
+
+.volume-warning {
+  color: var(--error-color);
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: bold;
+  display: none;
+}
+
+.check-btn {
+  background-color: var(--chemistry-primary);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Exo 2", sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.check-btn:hover {
+  background-color: var(--chemistry-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(233, 30, 99, 0.3);
+}
+
+.check-btn:disabled {
+  background-color: #ccc;
+  transform: none;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Painel de informações */
+.game-info-panel {
+  background-color: var(--chemistry-light);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 20px;
+  border-left: 4px solid var(--chemistry-primary);
+}
+
+.game-info-panel h3 {
+  color: var(--chemistry-primary);
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.game-info-panel p {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Tela de Feedback */
+.feedback-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.feedback-content {
+  display: none;
+}
+
+.feedback-header {
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.feedback-header svg {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 10px;
+}
+
+.feedback-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.feedback-header.success {
+  background-color: rgba(76, 217, 100, 0.1);
+  color: var(--success-color);
+}
+
+.feedback-header.success svg {
+  fill: var(--success-color);
+}
+
+.feedback-header.error {
+  background-color: rgba(255, 59, 48, 0.1);
+  color: var(--error-color);
+}
+
+.feedback-header.error svg {
+  fill: var(--error-color);
+}
+
+.feedback-body {
+  padding: 20px;
+}
+
+.solution-details,
+.your-solution,
+.correct-solution {
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.solution-details h4,
+.your-solution h4,
+.correct-solution h4 {
+  margin-top: 0;
+  color: #333;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.calculation-step {
+  margin-bottom: 15px;
+}
+
+.calculation-step p {
+  margin: 5px 0;
+}
+
+.calculation-formula {
+  font-family: "Courier New", monospace;
+  background-color: #eee;
+  padding: 8px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.solution-visualization {
+  margin-top: 20px;
+}
+
+.solution-bar {
+  height: 40px;
+  background-color: #eee;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.essence-bar,
+.cosolvent-bar,
+.alcohol-bar {
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+.essence-bar {
+  background-color: var(--essence-color);
+  width: 0%;
+}
+
+.cosolvent-bar {
+  background-color: var(--cosolvent-color);
+  width: 0%;
+}
+
+.alcohol-bar {
+  background-color: var(--alcohol-color);
+  width: 0%;
+}
+
+.solution-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-color {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+}
+
+.essence-color {
+  background-color: var(--essence-color);
+}
+
+.cosolvent-color {
+  background-color: var(--cosolvent-color);
+}
+
+.alcohol-color {
+  background-color: var(--alcohol-color);
+}
+
+.next-btn,
+.try-again-btn {
+  display: block;
+  width: 200px;
+  margin: 20px auto;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: "Exo 2", sans-serif;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.next-btn {
+  background-color: var(--success-color);
+  color: white;
+  border: none;
+}
+
+.try-again-btn {
+  background-color: white;
+  color: var(--error-color);
+  border: 2px solid var(--error-color);
+}
+
+.next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(76, 217, 100, 0.3);
+}
+
+.try-again-btn:hover {
+  background-color: rgba(255, 59, 48, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Tela de Fim de Jogo */
+.game-over-container {
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 600px;
+  margin: 20px auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.game-over-container h2 {
+  font-family: "Orbitron", sans-serif;
+  color: var(--chemistry-primary);
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.game-over-container p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.final-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat-item {
+  background-color: var(--chemistry-light);
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--chemistry-border);
+  font-size: 1rem;
+  color: #666;
+}
+
+.stat-item span {
+  font-weight: bold;
+  color: var(--chemistry-primary);
+  margin-left: 5px;
+}
+
+.chemistry-lesson {
+  background-color: var(--chemistry-light);
+  padding: 20px;
+  border-radius: 10px;
+  margin: 25px 0;
+  text-align: left;
+}
+
+.chemistry-lesson h3 {
+  color: var(--chemistry-primary);
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.chemistry-lesson p {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.game-over-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .game-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .start-game-btn,
+  .theory-btn {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .perfume-content {
+    flex-direction: column;
+  }
+
+  .solution-legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .game-over-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu-btn {
+    width: 100%;
+    max-width: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .game-header h2 {
+    font-size: 1.5rem;
+    margin-left: 0;
+    margin-top: 10px;
+  }
+
+  .theory-container {
+    padding: 15px;
+  }
+
+  .theory-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .game-ui-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .restart-btn {
+    align-self: flex-end;
+    margin-top: -40px;
+  }
+}
